@@ -13,7 +13,7 @@ class InstagramService:
         self.popularPostsMap = {
 
         }
-        self.loader = instaloader.Loader()
+        self.loader = instaloader.Instaloader()
 
     def _handleError(self, message : str):
         print("Error", message)
@@ -68,7 +68,7 @@ class InstagramService:
 
     def downloadInstaReel(self, reelShortCode : str, fileName : str):
         try:
-            post = self.loader.Post.from_shortcode(reelShortCode,self.loader.context)
+            post = instaloader.Post.from_shortcode(self.loader.context, reelShortCode)
             return BaseHTTPClient.downloadFile(post.video_url, fileName=fileName)
         except Exception as e:
             return self._handleError(str(e))
