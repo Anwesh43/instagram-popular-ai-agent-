@@ -1,6 +1,8 @@
 from dotenv import load_dotenv 
 from services.base_http_client import BaseHTTPClient 
 import os 
+import instaloader 
+
 
 load_dotenv()
 
@@ -11,6 +13,7 @@ class InstagramService:
         self.popularPostsMap = {
 
         }
+        self.loader = instaloader.Loader()
 
     def _handleError(self, message : str):
         print("Error", message)
@@ -30,7 +33,7 @@ class InstagramService:
             results = []
             if "popular_results" in response:
                 popularResults = response["popular_results"]
-                keys = ["id", "play_count"]
+                keys = ["id", "play_count", "shortcode", "link"]
                 for popularResult in popularResults:
                     obj = {}
                     for key in keys:
@@ -62,3 +65,11 @@ class InstagramService:
             return results 
         except Exception as e:
             return self._handleError(str(e))
+
+    def dowloadInstaReel(self, reelShortCode : str, fileName : str):
+        try:
+            post = self.loader.Post.from_shortcode(reelShortCode,self.loader.context)
+            return BaseHTTPClient.downloadFile(post.video_url, fileName=fileName)
+        except Exception as e:
+            return self._handleError(str(e))
+

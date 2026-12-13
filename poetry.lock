@@ -919,6 +919,23 @@ files = [
 all = ["coverage (>=7.10.0)", "hypothesis (>=6.141.1)", "mypy (>=1.11.2)", "pytest (>=8.3.2)", "ruff (>=0.16.0)", "ty (>=0.0.37)"]
 
 [[package]]
+name = "instaloader"
+version = "4.16.1"
+description = "Download pictures (or videos) along with their captions and other metadata from Instagram."
+optional = false
+python-versions = ">=3.10"
+files = [
+    {file = "instaloader-4.16.1-py3-none-any.whl", hash = "sha256:b32f1b0ace9fc0ac78a7e4b75f2f26f440daa89a129ba07e88817bdfb4b3e38e"},
+    {file = "instaloader-4.16.1.tar.gz", hash = "sha256:5613cbe1bf1f24c19c955e3fd063ada9809ec442da76e9b4753bb1bf817d21ac"},
+]
+
+[package.dependencies]
+requests = ">=2.25"
+
+[package.extras]
+browser-cookie3 = ["browser_cookie3 (>=0.19.1)"]
+
+[[package]]
 name = "jiter"
 version = "0.19.0"
 description = "Fast iterable JSON parser."
@@ -3065,4 +3082,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.14"
-content-hash = "115c9bf3bdbf8f52e24f12edd403969cf408010c884fbc5d068f78a720a92511"
+content-hash = "6e85ab6991b6b2f159ac852b4401276af4da1dde4689a4d7e221969700cf2e0b"
