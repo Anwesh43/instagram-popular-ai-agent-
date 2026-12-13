@@ -17,3 +17,20 @@ def getProfileDetails(profileId : str):
 def downloadReel(reelShortCode : str, fileName : str):
     print(f"Calling downloadReel tool for {reelShortCode} to {fileName}")
     return instagramService.downloadInstaReel(reelShortCode=reelShortCode, fileName=fileName)
+
+def writeHTML(htmlStr : str, fileName : str):
+    print(f"Calling writeHTML tool for {fileName}")
+    with open(fileName, "w") as f:
+        f.write(htmlStr)
+    return {
+        "status": "success",
+        "message": f"Written html to {fileName}"
+    }
+
+def getTools():
+    tools = []
+    tools.append(searchPopularPosts)
+    tools.append(getPopularPostDetails)
+    tools.append(getProfileDetails)
+    tools.append(writeHTML)
+    return tools
