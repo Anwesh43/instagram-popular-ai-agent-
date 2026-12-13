@@ -66,7 +66,7 @@ class InstagramService:
         except Exception as e:
             return self._handleError(str(e))
 
-    def dowloadInstaReel(self, reelShortCode : str, fileName : str):
+    def downloadInstaReel(self, reelShortCode : str, fileName : str):
         try:
             post = self.loader.Post.from_shortcode(reelShortCode,self.loader.context)
             return BaseHTTPClient.downloadFile(post.video_url, fileName=fileName)
