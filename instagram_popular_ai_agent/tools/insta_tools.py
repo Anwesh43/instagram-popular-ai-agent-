@@ -33,4 +33,5 @@ def getTools():
     tools.append(getPopularPostDetails)
     tools.append(getProfileDetails)
     tools.append(writeHTML)
+    tools.append(downloadReel)
     return tools

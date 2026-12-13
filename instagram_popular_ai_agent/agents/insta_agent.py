@@ -12,6 +12,6 @@ agent = Agent(
 )
 
 async def analyseInstaPopularPosts(prompt : str):
-    async with agent.run_stream(prompt = prompt) as result:
+    async with agent.run_stream(prompt) as result:
         async for token in result.stream_text(delta=True):
             print(token, end = "")
